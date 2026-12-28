@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #04111a;
+  --color-navy-900: #051723;
+  --color-navy-850: #081e2d;
+  --color-navy-800: #0c293c;
+  --color-navy-700: #163c56;
+  --color-navy-600: #225475;
+
+  --color-mint-400: #45fbc8;
+  --color-mint-500: #19f8b9;
+  --color-mint-600: #0bd198;
+
+  --color-aws-400: #ffb038;
+  --color-aws-500: #ff9900;
+  --color-aws-600: #e08200;
+
+  --color-slate-surface: #f4f7fa;
+  --color-slate-line: #dce5ee;
+
+  --font-display: "Sora", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-navy: #051723;
+  --surface-navy: #081e2d;
+  --mint: #19f8b9;
+  --aws-orange: #ff9900;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #051723;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: #051723;
+  color: #ffffff;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle circuit grid texture matching the logo's processor emblem */
+.bg-circuit-grid {
+  background-image:
+    linear-gradient(to right, rgba(25, 248, 185, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 248, 185, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-light-grid {
+  background-image:
+    radial-gradient(rgba(5, 23, 35, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.glow-mint {
+  box-shadow: 0 0 0 1px rgba(25, 248, 185, 0.28), 0 14px 40px -12px rgba(25, 248, 185, 0.25);
+}
+
+.glow-orange {
+  box-shadow: 0 10px 28px -8px rgba(255, 153, 0, 0.45);
+}
+
+/* Hero cloud pulse animations (disabled automatically for reduced motion) */
+@keyframes sbg-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes sbg-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sbg-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-sbg-dash {
+  animation: sbg-dash 2.8s linear infinite;
+}
+
+.animate-sbg-dash-slow {
+  animation: sbg-dash 4.6s linear infinite;
+}
+
+.animate-sbg-float {
+  animation: sbg-float 5.5s ease-in-out infinite;
+}
+
+.animate-sbg-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sbg-pulse-ring 3.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sbg-dash,
+  .animate-sbg-dash-slow,
+  .animate-sbg-float,
+  .animate-sbg-ring,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+/* Custom slim scrollbars for drawers & admin panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #051723;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a415c;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #275d82;
+}
